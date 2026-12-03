@@ -1,15 +1,12 @@
 import Anthropic from '@anthropic-ai/sdk'
 import { Resend } from 'resend'
-import { createClient } from '@supabase/supabase-js'
+import { createSupabaseAdmin } from '@/lib/supabase-admin'
 import { agentList } from '@/lib/agents'
 
 const anthropic = new Anthropic({ apiKey: process.env.ANTHROPIC_API_KEY })
 const resend = new Resend(process.env.RESEND_API_KEY)
 
-const supabase = createClient(
-  process.env.NEXT_PUBLIC_SUPABASE_URL!,
-  process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!,
-)
+const supabase = createSupabaseAdmin()
 
 const DAILY_PROMPT =
   'Δώσε μου 1 έξυπνη ιδέα για σήμερα για την επιχείρησή σου. Σύντομα, 2-3 προτάσεις μόνο.'
@@ -32,7 +29,7 @@ export async function GET(request: Request) {
         .from('agent_memory')
         .select('memory_key, memory_value')
         .eq('agent_id', agent.id)
-        .order('created_at', { ascending: false })
+        .order('updated_at', { ascending: false })
         .limit(10)
 
       let systemPrompt = agent.systemPrompt

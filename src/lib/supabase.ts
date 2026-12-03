@@ -1,10 +1,3 @@
-import { createClient } from '@supabase/supabase-js'
-
-export const supabase = createClient(
-  process.env.NEXT_PUBLIC_SUPABASE_URL!,
-  process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!
-)
-
 export interface Conversation {
   id: string
   agent_id: string
@@ -25,5 +18,5 @@ export interface AgentMemory {
   agent_id: string
   memory_key: string
   memory_value: string
-  created_at: string
+  updated_at: string
 }
