@@ -2,12 +2,14 @@
 
 import { useEffect, useRef, useState } from 'react'
 import { useRouter } from 'next/navigation'
-import { supabase, type Conversation, type Message, type AgentMemory } from '@/lib/supabase'
+import { type Conversation, type Message, type AgentMemory } from '@/lib/supabase'
 import { agentList, agents, type Agent } from '@/lib/agents'
 import { createSupabaseBrowser } from '@/lib/supabase-browser'
 import { Send, Plus, MessageSquare, ChevronRight, LogOut } from 'lucide-react'
 
 export default function Home() {
+  // Browser client carrying the signed-in session, so Row Level Security sees the user
+  const supabase = createSupabaseBrowser()
   const router = useRouter()
   const [activeAgent, setActiveAgent] = useState<Agent>(agentList[0])
   const [conversations, setConversations] = useState<Conversation[]>([])
@@ -72,7 +74,7 @@ export default function Home() {
       .from('agent_memory')
       .select('*')
       .eq('agent_id', agentId)
-      .order('created_at', { ascending: false })
+      .order('updated_at', { ascending: false })
     setMemories(data ?? [])
   }
 
